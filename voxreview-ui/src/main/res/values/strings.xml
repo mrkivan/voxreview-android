@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Review Screen -->
+    <string name="text_final_generated_review">Final Generated Review</string>
+    <string name="text_tags">Tags:</string>
+    <string name="label_review_text">Review Text</string>
+
+    <!-- Buttons -->
+    <string name="btn_done">Done</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="btn_try_again">Try Again</string>
+    <string name="btn_accept_gen_ai">Accept Gen AI</string>
+    <string name="btn_keep_original">Keep Original</string>
+
+    <!-- Errors -->
+    <string name="error_unknown">Unknown error</string>
+
+    <!-- Loading / Processing -->
+    <string name="text_analyzing_speech">Analyzing speech with AI…</string>
+    <string name="state_listening">Listening…</string>
+    <string name="state_analyzing">Analyzing…</string>
+    <string name="state_ai_result">AI Result Review</string>
+    <string name="state_error">Something went wrong</string>
+    <string name="state_default">Voice Review</string>
+
+    <!-- Sections -->
+    <string name="section_original">Original</string>
+    <string name="section_gen_ai_suggestion">Gen AI Suggestion</string>
+
+    <string name="rating_poor">Poor</string>
+    <string name="rating_fair">Fair</string>
+    <string name="rating_average">Average</string>
+    <string name="rating_good">Good</string>
+    <string name="rating_excellent">Excellent</string>
+    <string name="rating_unknown">Unknown</string>
+
+    <string name="rating_with_label">%1$d - %2$s</string>
+</resources>

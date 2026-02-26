@@ -81,7 +81,7 @@ fun VoxFinalReviewSheet(
                     .padding(horizontal = 16.dp)
             ) {
 
-                // 🔹 Scrollable Content Area
+                // Scrollable Content Area
                 Column(
                     modifier = Modifier
                         .weight(1f)

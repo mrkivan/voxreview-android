@@ -1,20 +1,16 @@
-import org.jetbrains.kotlin.compose.compiler.gradle.ComposeFeatureFlag
+import com.android.build.api.dsl.LibraryExtension
 
 plugins {
     alias(libs.plugins.android.library)
-    alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.hilt.android)
     alias(libs.plugins.ksp)
 }
 
-android {
+extensions.configure<LibraryExtension> {
     namespace = "com.tnm.voxreview.ui"
-    compileSdk {
-        version = release(36) {
-            minorApiLevel = 1
-        }
-    }
+
+    compileSdk = 36
 
     defaultConfig {
         minSdk = 26
@@ -33,32 +29,18 @@ android {
     }
 
     buildFeatures {
+        resValues = true
         compose = true
-        buildConfig = true
     }
-
-    buildToolsVersion = "36.0.0"
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
-
-    packaging {
-        jniLibs {
-            useLegacyPackaging = false
-        }
-    }
-
-    kotlin {
-        jvmToolchain(17)
-    }
 }
 
-composeCompiler {
-    featureFlags.set(
-        setOf(ComposeFeatureFlag.OptimizeNonSkippingGroups)
-    )
+kotlin {
+    jvmToolchain(17)
 }
 
 dependencies {

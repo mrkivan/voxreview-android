@@ -1,20 +1,19 @@
-import org.jetbrains.kotlin.compose.compiler.gradle.ComposeFeatureFlag
+import com.android.build.api.dsl.ApplicationExtension
 
 plugins {
     alias(libs.plugins.android.application)
-    alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.hilt.android)
     alias(libs.plugins.ksp)
 }
 
-android {
+// 1. Android Specific Configuration
+extensions.configure<ApplicationExtension> {
     namespace = "com.tnm.voxreview"
-    compileSdk {
-        version = release(36) {
-            minorApiLevel = 1
-        }
-    }
+
+    // Simplified to avoid the "compile target not found" error
+    compileSdk = 36
+    buildToolsVersion = "36.0.0"
 
     defaultConfig {
         applicationId = "com.tnm.voxreview"
@@ -37,11 +36,10 @@ android {
     }
 
     buildFeatures {
+        resValues = true
         compose = true
         buildConfig = true
     }
-
-    buildToolsVersion = "36.0.0"
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
@@ -49,24 +47,25 @@ android {
     }
 
     packaging {
+        resources {
+            // Updated syntax for modern AGP
+            excludes += "/META-INF/{AL2.0,LGPL2.1}"
+        }
         jniLibs {
             useLegacyPackaging = false
         }
     }
-
-    kotlin {
-        jvmToolchain(17)
-    }
-
-    hilt {
-        enableAggregatingTask = false
-    }
 }
 
-composeCompiler {
-    featureFlags.set(
-        setOf(ComposeFeatureFlag.OptimizeNonSkippingGroups)
-    )
+// 2. Kotlin Configuration (Moved outside)
+kotlin {
+    jvmToolchain(17)
+}
+
+// 3. Hilt Configuration (Moved outside)
+// This belongs to the Hilt plugin, not the Android block
+hilt {
+    enableAggregatingTask = false
 }
 
 dependencies {
